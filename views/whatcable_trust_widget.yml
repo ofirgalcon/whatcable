@@ -1,0 +1,24 @@
+type: button
+widget_id: whatcable-trust-widget
+api_url: /module/whatcable/get_trust_widget
+i18n_title: whatcable.trust
+i18n_tooltip: whatcable.tooltips.trust
+listing_link: /show/listing/whatcable/whatcable
+icon: fa-shield
+buttons:
+  - label: red
+    i18n_label: whatcable.trust_red
+    class: btn-danger
+    search_component: trust_red
+  - label: amber
+    i18n_label: whatcable.trust_amber
+    class: btn-warning
+    search_component: trust_amber
+  - label: green
+    i18n_label: whatcable.trust_green
+    class: btn-success
+    search_component: trust_green
+  - label: none
+    i18n_label: whatcable.trust_none
+    class: btn-default
+    search_component: trust_none

@@ -1,0 +1,32 @@
+i18n_title: whatcable.listing
+js_link: module/whatcable/js/whatcable
+not_null_column: whatcable.tool_status
+table:
+  - column: machine.computer_name
+    i18n_header: listing.computername
+    formatter: clientDetail
+    tab_link: whatcable-tab
+  - column: reportdata.serial_number
+    i18n_header: serial
+  - {i18n_header: username, column: reportdata.long_username}
+  - {i18n_header: whatcable.port_name, column: whatcable.port_name, formatter: formatWhatcablePort}
+  - {i18n_header: whatcable.status, column: whatcable.status, formatter: formatWhatcableStatus}
+  - {i18n_header: whatcable.connection_active, column: whatcable.connection_active, formatter: formatWhatcableYesNo}
+  - {i18n_header: whatcable.cable_speed, column: whatcable.cable_speed}
+  - {i18n_header: whatcable.cable_watts, column: whatcable.cable_watts, formatter: formatWhatcableWatts}
+  - {i18n_header: whatcable.cable_plug_type, column: whatcable.cable_plug_type}
+  - {i18n_header: whatcable.cable_vendor, column: whatcable.cable_vendor}
+  - {i18n_header: whatcable.trust_tier, column: whatcable.trust_tier, formatter: formatWhatcableTrust, filter: whatcable_trust_filter}
+  - {i18n_header: whatcable.data_verdict, column: whatcable.data_verdict, formatter: formatWhatcableVerdict, filter: whatcable_verdict_filter}
+  - {i18n_header: whatcable.data_summary, column: whatcable.data_summary}
+  - {i18n_header: whatcable.display_verdict, column: whatcable.display_verdict, formatter: formatWhatcableDisplayVerdict, filter: whatcable_display_filter}
+  - {i18n_header: whatcable.display_mode, column: whatcable.display_mode}
+  - {i18n_header: whatcable.display_summary, column: whatcable.display_summary}
+  - {i18n_header: whatcable.display_name, column: whatcable.display_name}
+  - {i18n_header: whatcable.charging_verdict, column: whatcable.charging_verdict, formatter: formatWhatcableChargingVerdict, filter: whatcable_charging_filter}
+  - {i18n_header: whatcable.adapter_name, column: whatcable.adapter_name}
+  - {i18n_header: whatcable.adapter_watts, column: whatcable.adapter_watts, formatter: formatWhatcableWatts}
+  - {i18n_header: whatcable.device_kind, column: whatcable.device_kind}
+  - {i18n_header: whatcable.device_vendor, column: whatcable.device_vendor}
+  - {i18n_header: whatcable.tool_status, column: whatcable.tool_status, formatter: formatWhatcableTool, filter: whatcable_tool_filter}
+  - {i18n_header: whatcable.tool_version, column: whatcable.tool_version}

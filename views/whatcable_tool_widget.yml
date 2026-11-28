@@ -1,0 +1,20 @@
+type: button
+widget_id: whatcable-tool-widget
+api_url: /module/whatcable/get_tool_widget
+i18n_title: whatcable.tool_status
+i18n_tooltip: whatcable.tooltips.tool
+listing_link: /show/listing/whatcable/whatcable
+icon: fa-plug-circle-bolt
+buttons:
+  - label: not_installed
+    i18n_label: whatcable.tool_not_installed
+    class: btn-danger
+    search_component: tool_not_installed
+  - label: error
+    i18n_label: whatcable.tool_error
+    class: btn-warning
+    search_component: tool_error
+  - label: ok
+    i18n_label: whatcable.tool_ok
+    class: btn-success
+    search_component: tool_ok

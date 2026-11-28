@@ -1,0 +1,28 @@
+type: button
+widget_id: whatcable-verdict-widget
+api_url: /module/whatcable/get_verdict_widget
+i18n_title: whatcable.data_verdict
+i18n_tooltip: whatcable.tooltips.verdict
+listing_link: /show/listing/whatcable/whatcable
+icon: fa-exchange
+buttons:
+  - label: cable
+    i18n_label: whatcable.verdict_cable
+    class: btn-danger
+    search_component: verdict_cable
+  - label: warning
+    i18n_label: whatcable.verdict_warning
+    class: btn-warning
+    search_component: verdict_warning
+  - label: fine
+    i18n_label: whatcable.verdict_fine
+    class: btn-success
+    search_component: verdict_fine
+  - label: device
+    i18n_label: whatcable.verdict_device
+    class: btn-info
+    search_component: verdict_device
+  - label: none
+    i18n_label: whatcable.verdict_none
+    class: btn-default
+    search_component: verdict_none

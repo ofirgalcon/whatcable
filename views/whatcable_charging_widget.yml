@@ -1,0 +1,20 @@
+type: button
+widget_id: whatcable-charging-widget
+api_url: /module/whatcable/get_charging_widget
+i18n_title: whatcable.charging_verdict
+i18n_tooltip: whatcable.tooltips.charging
+listing_link: /show/listing/whatcable/whatcable
+icon: fa-bolt
+buttons:
+  - label: cable
+    i18n_label: whatcable.charging_possibleCableLimit
+    class: btn-danger
+    search_component: charging_cable
+  - label: other
+    i18n_label: whatcable.charging_other
+    class: btn-warning
+    search_component: charging_other
+  - label: none
+    i18n_label: whatcable.charging_none
+    class: btn-default
+    search_component: charging_none

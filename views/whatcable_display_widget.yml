@@ -1,0 +1,28 @@
+type: button
+widget_id: whatcable-display-widget
+api_url: /module/whatcable/get_display_widget
+i18n_title: whatcable.display_verdict
+i18n_tooltip: whatcable.tooltips.display
+listing_link: /show/listing/whatcable/whatcable
+icon: fa-desktop
+buttons:
+  - label: cable
+    i18n_label: whatcable.display_verdict_cable
+    class: btn-danger
+    search_component: display_cable
+  - label: warning
+    i18n_label: whatcable.display_verdict_warning
+    class: btn-warning
+    search_component: display_warning
+  - label: fine
+    i18n_label: whatcable.display_verdict_fine
+    class: btn-success
+    search_component: display_fine
+  - label: settings
+    i18n_label: whatcable.display_verdict_settings
+    class: btn-info
+    search_component: display_settings
+  - label: none
+    i18n_label: whatcable.display_verdict_none
+    class: btn-default
+    search_component: display_none

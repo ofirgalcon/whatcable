@@ -1,0 +1,25 @@
+icon: fa-plug-circle-bolt
+client_tabs:
+    whatcable-tab:
+        view: whatcable_tab
+        i18n: whatcable.whatcable
+        badge: whatcable-cnt
+listings:
+    whatcable:
+        view: whatcable_listing
+        i18n: whatcable.whatcable
+reports:
+    whatcable_report:
+        view: whatcable_report
+        i18n: whatcable.report
+widgets:
+    whatcable_trust:
+        view: whatcable_trust_widget
+    whatcable_verdict:
+        view: whatcable_verdict_widget
+    whatcable_display:
+        view: whatcable_display_widget
+    whatcable_charging:
+        view: whatcable_charging_widget
+    whatcable_tool:
+        view: whatcable_tool_widget
