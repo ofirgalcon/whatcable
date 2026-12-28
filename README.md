@@ -5,18 +5,16 @@ Stores a snapshot of each USB-C port from the [WhatCable](https://github.com/dar
 
 WhatCable **1.5.1** or later must already be installed on the client for full display, charging, and adapter fields. Older 1.4+ CLIs still report ports; new columns stay empty until clients update. Useful port data requires macOS 14 or later on Apple Silicon. Other Macs still report `not_installed` or `error`.
 
-Install the CLI without Homebrew by unpacking `whatcable-cli-<version>.zip` into `/usr/local/whatcable/` (the binary and both `.bundle` directories must stay side by side) and installing this wrapper as `/usr/local/bin/whatcable`:
+Install the CLI without Homebrew by unpacking `whatcable-cli-<version>.zip` into `/usr/local/whatcable/` (the binary and both `.bundle` directories must stay side by side). The collector searches `/usr/local/whatcable/whatcable` first, then `/usr/local/bin/whatcable`, `/opt/homebrew/bin/whatcable`, and `/Applications/WhatCable.app/Contents/Helpers/whatcable`. A `/usr/local/bin/whatcable` wrapper is optional — needed only if you want the command on `PATH`; collection works without it when the binary is at the first searched path:
 
 ```bash
 #!/bin/bash
 exec "/usr/local/whatcable/whatcable" "$@"
 ```
 
-The module runs `/usr/local/whatcable/whatcable` directly. It also accepts `/usr/local/bin/whatcable`, `/opt/homebrew/bin/whatcable`, and `/Applications/WhatCable.app/Contents/Helpers/whatcable`.
-
 Each check-in replaces every row for that serial. Unplugging a cable clears that cable's fields on the next report. A missing `whatcable` binary uploads one `not_installed` row and removes the previous port rows.
 
-Enable the module by adding `whatcable` to `MODULES` in `.env`, then rebuild and redistribute the client package.
+Server install: install the module as `ofirgalcon/whatcable` into `local/modules/whatcable` (or via Composer, copy/link it into `local/modules/whatcable` or add its vendor path to `MODULE_SEARCH_PATHS` — stock MunkiReport 5 does not scan `vendor/ofirgalcon` by default), add `whatcable` to `MODULES` in `.env`, and run `php please migrate`. Then rebuild/reinstall the MunkiReport client package. The MunkiReport installer deploys only the collector script; it does not install the WhatCable CLI — provision that separately (above). Server deploy alone does not update existing Macs.
 
 Table Schema
 ------------
@@ -49,7 +47,7 @@ One row per USB-C port. A machine with no usable snapshot has a single sentinel 
 * power_contract - VARCHAR - Negotiated USB-PD contract and offered wattages
 * accessory_access - TEXT - Transports macOS is restricting
 * tunnels - TEXT - Active Thunderbolt tunnels other than the cable lane
-* connected_devices - TEXT - Device names and speeds on the port, including WhatCable's otherUSBDevices tree, without serial numbers
+* connected_devices - TEXT - Truncated, indented outline of device names/vendors and speeds on the port (from the port and matching `otherUSBDevices`); serial numbers and location IDs are not copied — not the raw tree
 * trust_tier - VARCHAR - `green`, `amber`, `red`, or `none`
 * cable_emarker - BOOLEAN - An e-marker was read
 * cable_speed - VARCHAR - Decoded cable speed
@@ -75,4 +73,15 @@ One row per USB-C port. A machine with no usable snapshot has a single sentinel 
 * transports - VARCHAR - Active transports, comma-separated (includes DisplayPort lane text when present)
 * error_detail - VARCHAR - Truncated stderr when `tool_status` is `error`
 
-The USB device tree behind a port is not stored. The `usb` module already collects those devices.
+The raw USB device tree behind a port is not stored — only the truncated outline in `connected_devices` above. The `usb` module already collects full USB device inventory.
+
+Troubleshooting no ports
+-----------------------
+
+On the Mac, run the binary the collector would find: `/usr/local/whatcable/whatcable --version` and `/usr/local/whatcable/whatcable --json`.
+
+- `not_installed`: no executable at any searched path (see above).
+- `error`: the binary timed out or returned invalid JSON (`error_detail` holds truncated output; it is not always stderr).
+- `ok` with no port rows: WhatCable returned valid JSON but no usable port data.
+
+Even on supported Macs, individual ports may have no cable or charging telemetry (for example, nothing attached).
