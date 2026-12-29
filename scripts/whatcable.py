@@ -7,7 +7,7 @@ import os
 import plistlib
 import subprocess
 
-VERSION = "1.0.8"
+VERSION = "1.0.11"
 
 # CIOCableCapability.speedLabel. cableSpeed is a floor on cable capability.
 CIO_LINK_SPEED = {
@@ -76,6 +76,9 @@ def display_verdict_for(bottleneck):
         return "fine"
     if bottleneck == "belowMonitorMax":
         return "settings"
+    # Link rate / mode not readable — informational, not a cable fault.
+    if bottleneck == "unknownMode":
+        return "unknown"
     lowered = bottleneck.lower()
     if "cable" in lowered:
         return "cable"
@@ -85,6 +88,9 @@ def display_verdict_for(bottleneck):
 def charging_verdict_for(bottleneck):
     """Map charging.bottleneck onto a widget bucket (short codes for DB)."""
     if not bottleneck:
+        return "none"
+    # fine / macLimit = normal (battery full, Mac drawing less) — not a warning
+    if bottleneck in ("fine", "macLimit"):
         return "none"
     if bottleneck == "possibleCableLimit":
         return "cable"
@@ -152,6 +158,25 @@ def adapter_fields(adapter):
     if isinstance(watts, (int, float)):
         fields["adapter_watts"] = int(watts)
     return fields
+
+
+def port_has_power_adapter(port):
+    """True when this port is the one drawing or negotiating charger power."""
+    if not isinstance(port, dict):
+        return False
+    charging = port.get("charging")
+    if isinstance(charging, dict) and charging:
+        return True
+    sources = port.get("powerSources")
+    if not isinstance(sources, list):
+        return False
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        negotiated = source.get("negotiated")
+        if isinstance(negotiated, dict) and negotiated.get("powerW") is not None:
+            return True
+    return False
 
 
 def find_binary():
@@ -456,7 +481,10 @@ def flatten_port(port, tool_version, is_desktop, switches, other_usb=None, adapt
     display_name = text(display.get("monitorName"), 255)
     display_bottleneck = text(display.get("bottleneck"), 64)
 
-    row = machine_fields("ok", tool_version, is_desktop, adapter=adapter)
+    # Adapter is machine-level; only attach it to the port that is charging/PD.
+    row = machine_fields("ok", tool_version, is_desktop)
+    if port_has_power_adapter(port):
+        row.update(adapter_fields(adapter))
     row.update({
         "port_name": short_port_name(port.get("name")),
         "connection_active": bool(port.get("connectionActive")),

@@ -22,6 +22,10 @@ buttons:
     i18n_label: whatcable.display_verdict_settings
     class: btn-info
     search_component: display_settings
+  - label: unknown
+    i18n_label: whatcable.display_verdict_unknown
+    class: btn-info
+    search_component: display_unknown
   - label: none
     i18n_label: whatcable.display_verdict_none
     class: btn-default

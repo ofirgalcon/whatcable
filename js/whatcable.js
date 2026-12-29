@@ -1,6 +1,17 @@
+/** Display WhatCable port ids: Port-USB-C@3 → USB-C 3; MagSafe 3@1 → MagSafe */
+function formatWhatcablePortName(name) {
+    var cleaned = String(name || '')
+        .replace(/Port-/g, '')
+        .replace(/@/g, ' ');
+    if (/^MagSafe\b/i.test(cleaned)) {
+        return 'MagSafe';
+    }
+    return cleaned;
+}
+
 var formatWhatcablePort = function(colNumber, row){
     var col = $('td:eq('+colNumber+')', row);
-    col.text(col.text().replace(/^Port-/, ''));
+    col.text(formatWhatcablePortName(col.text()));
 }
 
 var formatWhatcableYesNo = function(colNumber, row){
@@ -72,6 +83,7 @@ var formatWhatcableDisplayVerdict = function(colNumber, row){
         warning: 'warning',
         fine: 'success',
         settings: 'info',
+        unknown: 'info',
         none: 'default'
     });
 }
@@ -112,7 +124,7 @@ var whatcable_verdict_filter = function(colNumber, d){
 }
 
 var whatcable_display_filter = function(colNumber, d){
-    whatcableExactFilter(colNumber, d, 'display_', ['cable', 'warning', 'fine', 'settings', 'none']);
+    whatcableExactFilter(colNumber, d, 'display_', ['cable', 'warning', 'fine', 'settings', 'unknown', 'none']);
 }
 
 var whatcable_charging_filter = function(colNumber, d){

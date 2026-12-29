@@ -25,7 +25,7 @@ One row per USB-C port. A machine with no usable snapshot has a single sentinel 
 * tool_status - VARCHAR - `ok`, `not_installed`, or `error`
 * tool_version - VARCHAR - Output of `whatcable --version`
 * is_desktop - BOOLEAN - WhatCable `isDesktopMac`
-* port_name - VARCHAR - Port name, such as `USB-C@1`
+* port_name - VARCHAR - Port name from WhatCable, such as `USB-C@1` / `MagSafe 3@1` (UI shows `USB-C 1` / `MagSafe`)
 * connection_active - BOOLEAN - Something is attached
 * status - VARCHAR - WhatCable status code
 * headline - VARCHAR - Short WhatCable headline
@@ -34,12 +34,12 @@ One row per USB-C port. A machine with no usable snapshot has a single sentinel 
 * charging_summary - VARCHAR - Charging status, when WhatCable reports one
 * charging_detail - TEXT - Why charging is or is not at full speed
 * charging_bottleneck - VARCHAR - WhatCable charging bottleneck code (e.g. `possibleCableLimit`)
-* charging_verdict - VARCHAR - `cable` (possible cable limit), `other`, or `none`
+* charging_verdict - VARCHAR - `cable` (possible cable limit), `other`, or `none` (`fine` / `macLimit` bottleneck → `none`)
 * charger_rated_w - INTEGER - Charger rating watts when bottleneck is `possibleCableLimit`
 * offered_w - INTEGER - Top offered watts when bottleneck is `possibleCableLimit`
-* adapter_name - VARCHAR - Machine AC/MagSafe adapter name
-* adapter_watts - INTEGER - Adapter watts
-* adapter_source - VARCHAR - Adapter source (e.g. `AC`)
+* adapter_name - VARCHAR - Machine AC/MagSafe adapter name (charging/PD port only)
+* adapter_watts - INTEGER - Adapter watts (charging/PD port only)
+* adapter_source - VARCHAR - Adapter source (e.g. `AC`; charging/PD port only)
 * bullets - TEXT - WhatCable detail lines (from `bulletGroups` when present)
 * thunderbolt_peer - VARCHAR - Downstream Thunderbolt device and link speed
 * live_link - VARCHAR - Thunderbolt controller link speed, or the active USB 3 speed
@@ -67,7 +67,7 @@ One row per USB-C port. A machine with no usable snapshot has a single sentinel 
 * display_summary - VARCHAR - Display diagnostic summary
 * display_detail - TEXT - Longer display diagnostic
 * display_bottleneck - VARCHAR - WhatCable display bottleneck code
-* display_verdict - VARCHAR - `cable`, `warning`, `fine`, `settings` (monitor set below max), or `none`
+* display_verdict - VARCHAR - `cable`, `warning`, `fine`, `settings` (monitor set below max), `unknown` (`unknownMode` — link rate unread), or `none`
 * display_mode - VARCHAR - Current mode, e.g. `1920x1080@60`
 * display_cable_assessment - VARCHAR - Whether the cable is blamed for the display limit
 * transports - VARCHAR - Active transports, comma-separated (includes DisplayPort lane text when present)

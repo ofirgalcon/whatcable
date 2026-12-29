@@ -57,10 +57,14 @@
     "display_mode": "Display mode",
     "display_cable_assessment": "Display cable",
     "display_verdict_cable": "Cable limits display",
-    "display_verdict_warning": "Check display link",
+    "display_verdict_warning": "Display warning",
     "display_verdict_fine": "Full display",
     "display_verdict_settings": "Monitor settings",
+    "display_verdict_unknown": "Unknown mode",
     "display_verdict_none": "No display",
+    "assessment_unlikelyTheCable": "Unlikely the cable",
+    "assessment_possibleCableLimit": "Cable may be limiting",
+    "assessment_likelyTheCable": "Likely the cable",
     "adapter_name": "Power adapter",
     "adapter_watts": "Adapter watts",
     "adapter_source": "Adapter source",
@@ -91,6 +95,8 @@
     "bottleneck_degraded": "Link is slower than expected",
     "bottleneck_fine": "Full speed",
     "bottleneck_belowMonitorMax": "Monitor set below max",
+    "bottleneck_unknownMode": "Link rate not readable",
+    "bottleneck_macLimit": "Mac is limiting charge",
     "bottleneck_possibleCableLimit": "Cable may limit charging",
     "tool_not_installed": "Not installed",
     "tool_error": "Error",
@@ -99,7 +105,7 @@
     "tooltips": {
         "trust": "Ports by cable trust. The number matches the port listing.",
         "verdict": "Ports by data link. The number matches the port listing.",
-        "display": "Ports by display link. Settings means the monitor is set below its top mode.",
+        "display": "Ports by display link. Unknown means the link rate was not readable.",
         "charging": "Ports where charging may be limited, including possible cable limits.",
         "tool": "Last check-in port rows: command missing, run failed, or snapshot stored—matches the port listing."
     }

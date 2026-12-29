@@ -75,7 +75,7 @@
         <i class="btn btn-default tab-btn fa fa-bar-chart-o"></i>
     </a>
 </div>
-<h2><i class="fa fa-plug-circle-bolt"></i> <span data-i18n="whatcable.whatcable"></span></h2>
+<h2><i class="fa fa-plug"></i> <span data-i18n="whatcable.whatcable"></span></h2>
 <div id="whatcable-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 <div id="whatcable-content"></div>
 
@@ -218,10 +218,21 @@ $(document).on('appReady', function(){
         $pop.css({ left: left + 'px', top: top + 'px' });
     }
 
+    /** Display WhatCable port ids: Port-USB-C@3 → USB-C 3; MagSafe 3@1 → MagSafe */
+    function displayPortName(name) {
+        var cleaned = String(name || '')
+            .replace(/Port-/g, '')
+            .replace(/@/g, ' ');
+        if (/^MagSafe\b/i.test(cleaned)) {
+            return 'MagSafe';
+        }
+        return cleaned;
+    }
+
     function portTitle(baseKey, portName) {
         var title = i18n.t(baseKey);
         if (portName) {
-            title += ' — ' + String(portName).replace(/^Port-/, '');
+            title += ' — ' + displayPortName(portName);
         }
         return title;
     }
@@ -310,12 +321,20 @@ $(document).on('appReady', function(){
             cable: 'label-danger',
             warning: 'label-warning',
             fine: 'label-success',
-            settings: 'label-info'
+            settings: 'label-info',
+            unknown: 'label-info'
         };
         if (!code || code === 'none' || !css[code]) {
             return '';
         }
         return '<span class="label ' + css[code] + '">' + esc(label('display_verdict_', code)) + '</span>';
+    }
+
+    function assessmentLabel(code) {
+        if (!code) {
+            return '';
+        }
+        return label('assessment_', code) || code;
     }
 
     function chargingVerdictHtml(code) {
@@ -398,14 +417,14 @@ $(document).on('appReady', function(){
                     badge = ' ' + verdict;
                 }
             }
-            var tabName = String(port.port_name).replace(/^Port-/, '');
+            var tabName = displayPortName(port.port_name);
             var icon = '';
             if (/magsafe/i.test(tabName)) {
                 icon = 'fa-magnet';
             } else if (port.status === 'thunderboltCable' || port.thunderbolt_peer || /(^|,\s*)CIO(,|$)/.test(String(port.transports || ''))) {
                 icon = 'fa-bolt';
             } else if (/usb/i.test(tabName)) {
-                icon = 'fa-usb';
+                icon = 'fa-plug';
             }
             var iconHtml = icon ? '<i class="fa ' + icon + '"></i> ' : '';
             tabs += '<li class="' + active + '"><a data-toggle="tab" data-target="#' + paneId + '">' + iconHtml + esc(tabName) + badge + '</a></li>';
@@ -455,12 +474,13 @@ $(document).on('appReady', function(){
             rows += row(i18n.t('whatcable.connection_active'), connected);
             rows += row(i18n.t('whatcable.status'), esc(label('status_', port.status)));
             rows += row(i18n.t('whatcable.headline'), esc(port.headline));
-            rows += row(i18n.t('whatcable.subtitle'), esc(String(port.subtitle || '').replace(/Port-/g, '')));
+            rows += row(i18n.t('whatcable.subtitle'), esc(displayPortName(port.subtitle)));
             rows += row(i18n.t('whatcable.thunderbolt_peer'), esc(port.thunderbolt_peer));
             rows += preRow(i18n.t('whatcable.tunnels'), port.tunnels);
             rows += row(i18n.t('whatcable.device_kind'), esc(port.device_kind));
             rows += row(i18n.t('whatcable.device_vendor'), esc(port.device_vendor));
             rows += row(i18n.t('whatcable.display_verdict'), displayVerdictHtml(port.display_verdict));
+            rows += row(i18n.t('whatcable.display_bottleneck'), esc(label('bottleneck_', port.display_bottleneck)));
             rows += row(i18n.t('whatcable.display_name'), esc(port.display_name));
             rows += row(i18n.t('whatcable.display_mode'), esc(port.display_mode));
             rows += row(i18n.t('whatcable.display_summary'), esc(port.display_summary));
@@ -473,7 +493,7 @@ $(document).on('appReady', function(){
                     i18n.t('whatcable.display_detail_hint')
                 );
             }
-            rows += row(i18n.t('whatcable.display_cable_assessment'), esc(port.display_cable_assessment));
+            rows += row(i18n.t('whatcable.display_cable_assessment'), esc(assessmentLabel(port.display_cable_assessment)));
             rows += row(i18n.t('whatcable.transports'), esc(port.transports));
             rows += preRow(i18n.t('whatcable.connected_devices'), port.connected_devices);
             rows += preRow(i18n.t('whatcable.accessory_access'), port.accessory_access);

@@ -4,7 +4,7 @@ api_url: /module/whatcable/get_tool_widget
 i18n_title: whatcable.tool_status
 i18n_tooltip: whatcable.tooltips.tool
 listing_link: /show/listing/whatcable/whatcable
-icon: fa-plug-circle-bolt
+icon: fa-plug
 buttons:
   - label: not_installed
     i18n_label: whatcable.tool_not_installed

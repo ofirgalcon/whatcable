@@ -149,10 +149,8 @@ class Whatcable_model extends \Model
         $this->charging_summary = $this->clip(isset($row['charging_summary']) ? $row['charging_summary'] : '', 255);
         $this->charging_detail = $this->clip_block(isset($row['charging_detail']) ? $row['charging_detail'] : '', 1000);
         $this->charging_bottleneck = $this->clip(isset($row['charging_bottleneck']) ? $row['charging_bottleneck'] : '', 64);
-        $this->charging_verdict = $this->bucket(
-            isset($row['charging_verdict']) ? $row['charging_verdict'] : '',
-            array('cable', 'other', 'none')
-        );
+        // Derive from bottleneck (do not trust client charging_verdict).
+        $this->charging_verdict = $this->charging_verdict_for($this->charging_bottleneck);
         $this->charger_rated_w = $this->as_int(isset($row['charger_rated_w']) ? $row['charger_rated_w'] : null);
         $this->offered_w = $this->as_int(isset($row['offered_w']) ? $row['offered_w'] : null);
         $this->bullets = $this->clip_block(isset($row['bullets']) ? $row['bullets'] : '', 4000);
@@ -169,10 +167,8 @@ class Whatcable_model extends \Model
         $this->display_summary = $this->clip(isset($row['display_summary']) ? $row['display_summary'] : '', 255);
         $this->display_detail = $this->clip_block(isset($row['display_detail']) ? $row['display_detail'] : '', 1000);
         $this->display_bottleneck = $this->clip(isset($row['display_bottleneck']) ? $row['display_bottleneck'] : '', 64);
-        $this->display_verdict = $this->bucket(
-            isset($row['display_verdict']) ? $row['display_verdict'] : '',
-            array('cable', 'warning', 'fine', 'settings', 'none')
-        );
+        // Derive from bottleneck (do not trust client display_verdict).
+        $this->display_verdict = $this->display_verdict_for($this->display_bottleneck);
         $this->display_mode = $this->clip(isset($row['display_mode']) ? $row['display_mode'] : '', 64);
         $this->display_cable_assessment = $this->clip(
             isset($row['display_cable_assessment']) ? $row['display_cable_assessment'] : '',
@@ -213,6 +209,54 @@ class Whatcable_model extends \Model
             return substr($name, 5);
         }
         return $name;
+    }
+
+    /**
+     * Map charging.bottleneck onto a widget bucket.
+     * fine / macLimit are normal (battery full, Mac drawing less) — not warnings.
+     *
+     * @param string $bottleneck
+     * @return string
+     */
+    private function charging_verdict_for($bottleneck)
+    {
+        if ($bottleneck === '') {
+            return 'none';
+        }
+        if ($bottleneck === 'fine' || $bottleneck === 'macLimit') {
+            return 'none';
+        }
+        if ($bottleneck === 'possibleCableLimit') {
+            return 'cable';
+        }
+        return 'other';
+    }
+
+    /**
+     * Map display.bottleneck onto a widget bucket.
+     * unknownMode is informational (link rate unread), not a cable warning.
+     *
+     * @param string $bottleneck
+     * @return string
+     */
+    private function display_verdict_for($bottleneck)
+    {
+        if ($bottleneck === '') {
+            return 'none';
+        }
+        if ($bottleneck === 'fine') {
+            return 'fine';
+        }
+        if ($bottleneck === 'belowMonitorMax') {
+            return 'settings';
+        }
+        if ($bottleneck === 'unknownMode') {
+            return 'unknown';
+        }
+        if (stripos($bottleneck, 'cable') !== false) {
+            return 'cable';
+        }
+        return 'warning';
     }
 
     /**

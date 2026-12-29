@@ -1,5 +1,6 @@
 {
     "license": "MIT",
+    "version": "1.1.0",
     "name": "ofirgalcon/whatcable",
     "description": "WhatCable USB-C port snapshot module for munkireport.",
     "homepage": "https://github.com/ofirgalcon/whatcable"
